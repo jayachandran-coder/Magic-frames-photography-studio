@@ -1,6 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-
 export default function EditOfferModal({ item, onClose, onSuccess }) {
   const [title, setTitle] = useState(item.title);
   const [description, setDescription] = useState(item.description);

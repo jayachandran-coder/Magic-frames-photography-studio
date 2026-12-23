@@ -1,6 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-
 export default function EditMediaModal({ item, onClose, onSuccess }) {
   const [title, setTitle] = useState(item.title);
   const [type, setType] = useState(item.type);

@@ -3,8 +3,6 @@ import GalleryGrid from '../components/GalleryGrid';
 import Modal from '../components/Modal';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { motion } from 'framer-motion';
-
 export default function GalleryPage() {
   const [selectedMedia, setSelectedMedia] = useState(null);
   const [worksData, setWorksData] = useState([]);

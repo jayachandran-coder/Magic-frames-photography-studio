@@ -9,8 +9,6 @@ export default function MyWorks() {
   const [selectedMedia, setSelectedMedia] = useState(null);
   const [worksData, setWorksData] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [activeCategory, setActiveCategory] = useState('All');
-
   useEffect(() => {
     const fetchMedia = async () => {
       try {

@@ -1,8 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
-import { motion } from 'framer-motion';
-
 export default function CategoryNav({ activeCategory, onCategoryChange, hideBack = false, items = [], sticky = false }) {
   const [categories, setCategories] = React.useState(['All']);
   const scrollRef = React.useRef(null);

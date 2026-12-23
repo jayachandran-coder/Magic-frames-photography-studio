@@ -18,15 +18,20 @@ const GalleryPage = React.lazy(() => import('./pages/GalleryPage'));
 function Home() {
   useEffect(() => {
     // Only count as one visit per browser session
-   const API_URL = import.meta.env.VITE_API_URL;
+    const API_URL = import.meta.env.VITE_API_URL;
+    const hasVisited = sessionStorage.getItem('magic_frames_visited');
 
-const hasVisited = sessionStorage.getItem('magic_frames_visited');
-
-fetch(`${API_URL}/api/stats`)
-  .then(res => res.json())
-  .then(data => {
-    console.log(data.count);
-  });
+    if (!hasVisited) {
+      fetch(`${API_URL}/api/stats/increment`, {
+        method: 'PUT',
+      })
+        .then(res => {
+          if (res.ok) {
+            sessionStorage.setItem('magic_frames_visited', 'true');
+          }
+        })
+        .catch(err => console.error('Error incrementing views:', err));
+    }
   }, []);
   return (
     <>

@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Sparkles, Play } from 'lucide-react';
 
 export default function SaaSHero() {

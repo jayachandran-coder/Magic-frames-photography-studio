@@ -38,6 +38,11 @@ export default function AdminSettings() {
           localStorage.setItem('token', data.token);
         }
       } else {
+        if (res.status === 401) {
+          localStorage.removeItem('token');
+          window.location.href = '/login';
+          return;
+        }
         setMessage({ type: 'error', text: data.message || 'Failed to update credentials.' });
       }
     } catch (error) {
