@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { motion } from 'framer-motion';
 import GalleryGrid from '../components/GalleryGrid';
 import Modal from '../components/Modal';
 import { Link } from 'react-router-dom';
@@ -25,6 +26,25 @@ export default function GalleryPage() {
     };
     fetchMedia();
   }, []);
+
+  const viewableItems = useMemo(
+    () => worksData.filter(item => !(item.type === 'video' && item.videoLink)),
+    [worksData]
+  );
+
+  const selectedIndex = selectedMedia
+    ? viewableItems.findIndex(item => item._id === selectedMedia._id)
+    : -1;
+  const hasPrev = selectedIndex > 0;
+  const hasNext = selectedIndex >= 0 && selectedIndex < viewableItems.length - 1;
+
+  const handlePrev = () => {
+    if (hasPrev) setSelectedMedia(viewableItems[selectedIndex - 1]);
+  };
+
+  const handleNext = () => {
+    if (hasNext) setSelectedMedia(viewableItems[selectedIndex + 1]);
+  };
 
   return (
     <>
@@ -77,7 +97,14 @@ export default function GalleryPage() {
           )}
 
           {/* Modular Fullscreen Viewer identical to homepage */}
-          <Modal isOpen={!!selectedMedia} onClose={() => setSelectedMedia(null)}>
+          <Modal
+            isOpen={!!selectedMedia}
+            onClose={() => setSelectedMedia(null)}
+            onPrev={handlePrev}
+            onNext={handleNext}
+            hasPrev={hasPrev}
+            hasNext={hasNext}
+          >
             <img
               src={selectedMedia?.url}
               alt={selectedMedia?.title}

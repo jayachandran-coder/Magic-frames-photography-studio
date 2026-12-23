@@ -1,26 +1,35 @@
 import React, { useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { PlayCircle } from 'lucide-react';
 import CategoryNav from './CategoryNav';
 
 const ProgressiveImage = ({ src, alt, className }) => {
   const [isLoaded, setIsLoaded] = useState(false);
+  const [hasError, setHasError] = useState(false);
 
   return (
-    <div className="relative w-full h-full bg-neutral-800/50 overflow-hidden">
+    <div className="relative w-full aspect-[4/5] bg-neutral-800/50 overflow-hidden">
       {/* Skeleton / Placeholder */}
-      {!isLoaded && (
+      {!isLoaded && !hasError && (
         <div className="absolute inset-0 bg-neutral-800 animate-pulse" />
       )}
-      
-      {/* Actual Image */}
-      <img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        onLoad={() => setIsLoaded(true)}
-        className={`${className} transition-opacity duration-700 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
-      />
+
+      {/* Error Fallback */}
+      {hasError ? (
+        <div className="absolute inset-0 flex items-center justify-center bg-neutral-900 text-neutral-500 text-xs uppercase tracking-widest">
+          Image Unavailable
+        </div>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          onLoad={() => setIsLoaded(true)}
+          onError={() => setHasError(true)}
+          className={`${className} w-full h-full object-cover transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+        />
+      )}
     </div>
   );
 };
@@ -46,7 +55,6 @@ export default function GalleryGrid({ items = [], onMediaClick }) {
         <AnimatePresence>
           {filteredItems.map((item) => (
             <motion.div
-              layout
               key={item._id}
               initial={{ opacity: 0, y: 30, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}

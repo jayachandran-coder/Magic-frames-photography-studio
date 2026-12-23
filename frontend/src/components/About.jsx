@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import SectionWrapper from './SectionWrapper';
 export default function About() {
   const [aboutImage, setAboutImage] = useState('https://images.unsplash.com/photo-1554050857-c84a8abdb5e5?q=80&w=1927&auto=format&fit=crop');

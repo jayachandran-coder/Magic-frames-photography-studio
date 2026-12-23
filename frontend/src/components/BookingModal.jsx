@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 export default function BookingModal({ offer, onClose }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
