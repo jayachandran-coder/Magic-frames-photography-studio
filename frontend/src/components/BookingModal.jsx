@@ -1,9 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 export default function BookingModal({ offer, onClose }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -39,12 +48,12 @@ export default function BookingModal({ offer, onClose }) {
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+  return createPortal(
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-neutral-900 w-full max-w-md border border-neutral-800 p-8 shadow-2xl relative"
+        className="bg-neutral-900 w-full max-w-md max-h-[90dvh] overflow-y-auto border border-neutral-800 p-8 shadow-2xl relative"
       >
         <button
           onClick={onClose}
@@ -86,6 +95,7 @@ export default function BookingModal({ offer, onClose }) {
           </button>
         </form>
       </motion.div>
-    </div>
+    </div>,
+    document.body
   );
 }
