@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import SectionWrapper from './SectionWrapper';
+import { optimizeCloudinaryUrl, getCloudinarySrcSet } from '../utils/cloudinary';
 export default function About() {
-  const [aboutImage, setAboutImage] = useState('https://images.unsplash.com/photo-1554050857-c84a8abdb5e5?q=80&w=1927&auto=format&fit=crop');
+  const [aboutImage, setAboutImage] = useState(null);
 
   useEffect(() => {
     const fetchAboutData = async () => {
@@ -29,17 +30,22 @@ export default function About() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
 
         {/* Image Grid Column */}
-        <div className="relative h-[600px] w-full rounded-xl shadow-2xl overflow-hidden group">
-          <motion.img
-            loading="lazy"
-            initial={{ scale: 1.1 }}
-            whileInView={{ scale: 1 }}
-            transition={{ duration: 1.5, ease: "easeOut" }}
-            viewport={{ once: true }}
-            src={aboutImage}
-            alt="Photographer behind the scenes"
-            className="w-full h-full object-cover filter brightness-75 group-hover:brightness-100 transition-all duration-700"
-          />
+        <div className="relative h-[600px] w-full rounded-xl shadow-2xl overflow-hidden group bg-neutral-900">
+          {aboutImage && (
+            <motion.img
+              loading="lazy"
+              decoding="async"
+              initial={{ scale: 1.1 }}
+              whileInView={{ scale: 1 }}
+              transition={{ duration: 1.5, ease: "easeOut" }}
+              viewport={{ once: true }}
+              src={optimizeCloudinaryUrl(aboutImage, 800)}
+              srcSet={getCloudinarySrcSet(aboutImage, [400, 800, 1200])}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              alt="Photographer behind the scenes"
+              className="w-full h-full object-cover filter brightness-75 group-hover:brightness-100 transition-all duration-700"
+            />
+          )}
           {/* Aesthetic Border Frame */}
           <div className="absolute inset-4 border border-primary/30 z-10 scale-105 group-hover:scale-100 transition-transform duration-700" />
         </div>

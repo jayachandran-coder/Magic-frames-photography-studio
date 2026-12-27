@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import SectionWrapper from './SectionWrapper';
+import { optimizeCloudinaryUrl, getCloudinarySrcSet } from '../utils/cloudinary';
 import BookingModal from './BookingModal';
 
 export default function Services() {
@@ -47,7 +48,15 @@ export default function Services() {
             >
               {service.imageUrl && (
                 <div className="absolute inset-0 z-0">
-                  <img loading="lazy" src={service.imageUrl} alt={service.title} className="w-full h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity duration-700 group-hover:scale-105" />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={optimizeCloudinaryUrl(service.imageUrl, 600)}
+                    srcSet={getCloudinarySrcSet(service.imageUrl, [400, 600, 800])}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    alt={service.title}
+                    className="w-full h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity duration-700 group-hover:scale-105"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/90 to-black/40 group-hover:from-black group-hover:via-black/70 group-hover:to-transparent transition-colors duration-700"></div>
                 </div>
               )}

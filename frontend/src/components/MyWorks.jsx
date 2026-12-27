@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { PlayCircle } from 'lucide-react';
 import SectionWrapper from './SectionWrapper';
 import Modal from './Modal';
+import { optimizeCloudinaryUrl, getCloudinarySrcSet } from '../utils/cloudinary';
 import { Link } from 'react-router-dom';
 import CategoryNav from './CategoryNav';
 
@@ -54,9 +55,12 @@ export default function MyWorks() {
                 className="group relative aspect-square bg-neutral-900 overflow-hidden rounded-lg border border-neutral-800 cursor-pointer shadow-lg hover:shadow-2xl transition-all"
               >
                 <img
-                  src={item.url}
+                  src={optimizeCloudinaryUrl(item.url, 600)}
+                  srcSet={getCloudinarySrcSet(item.url, [400, 600, 800])}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   alt={item.title}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-all duration-300"
                 />
                 
@@ -97,11 +101,14 @@ export default function MyWorks() {
       {/* Media Modal for Fullscreen View */}
       <Modal isOpen={!!selectedMedia} onClose={() => setSelectedMedia(null)}>
         {/* We only show modal for photos now since videos navigate out */}
-        <img
-          src={selectedMedia?.url}
-          alt={selectedMedia?.title}
-          className="w-full h-auto max-h-[90vh] object-contain"
-        />
+        {selectedMedia?.url && (
+          <img
+            src={optimizeCloudinaryUrl(selectedMedia.url, 1200)}
+            alt={selectedMedia.title || 'Selected work'}
+            decoding="async"
+            className="w-full h-auto max-h-[90vh] object-contain"
+          />
+        )}
       </Modal>
 
     </SectionWrapper>

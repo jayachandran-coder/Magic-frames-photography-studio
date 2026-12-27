@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PlayCircle } from 'lucide-react';
 import CategoryNav from './CategoryNav';
+import { optimizeCloudinaryUrl, getCloudinarySrcSet } from '../utils/cloudinary';
 
 const ProgressiveImage = ({ src, alt, className }) => {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -21,7 +22,9 @@ const ProgressiveImage = ({ src, alt, className }) => {
         </div>
       ) : (
         <img
-          src={src}
+          src={optimizeCloudinaryUrl(src, 600)}
+          srcSet={getCloudinarySrcSet(src, [400, 600, 800])}
+          sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
           alt={alt}
           loading="lazy"
           decoding="async"

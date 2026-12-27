@@ -3,6 +3,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, Navigation, EffectFade } from 'swiper/modules';
 import { motion, AnimatePresence } from 'framer-motion';
 import BookingModal from './BookingModal';
+import { optimizeCloudinaryUrl, getCloudinarySrcSet } from '../utils/cloudinary';
 
 // Import Swiper styles
 import 'swiper/css';
@@ -93,7 +94,7 @@ export default function ReelSlider() {
           onSwiper={(swiper) => (swiperRef.current = swiper)}
           className="w-full h-full"
         >
-          {displayOffers.map((offer) => (
+          {displayOffers.map((offer, index) => (
             <SwiperSlide key={offer._id} className="w-full h-full relative">
               {({ isActive }) => (
                 <div className={`relative w-full h-full overflow-hidden transition-opacity duration-1000 ${isActive ? 'opacity-100' : 'opacity-0'}`}>
@@ -110,8 +111,13 @@ export default function ReelSlider() {
                     />
                   ) : (
                     <img
-                      src={offer.imageUrl}
+                      src={optimizeCloudinaryUrl(offer.imageUrl, 1280)}
+                      srcSet={getCloudinarySrcSet(offer.imageUrl, [640, 1024, 1440])}
+                      sizes="100vw"
                       alt={offer.title}
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      fetchPriority={index === 0 ? 'high' : 'auto'}
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   )}

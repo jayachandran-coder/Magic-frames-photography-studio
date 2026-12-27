@@ -22,15 +22,24 @@ function Home() {
     const hasVisited = sessionStorage.getItem('magic_frames_visited');
 
     if (!hasVisited) {
-      fetch(`${API_URL}/api/stats/increment`, {
-        method: 'PUT',
-      })
-        .then(res => {
-          if (res.ok) {
-            sessionStorage.setItem('magic_frames_visited', 'true');
-          }
+      const sendVisit = () => {
+        fetch(`${API_URL}/api/stats/increment`, {
+          method: 'PUT',
         })
-        .catch(err => console.error('Error incrementing views:', err));
+          .then(res => {
+            if (res.ok) {
+              sessionStorage.setItem('magic_frames_visited', 'true');
+            }
+          })
+          .catch(err => console.error('Error incrementing views:', err));
+      };
+
+      if ('requestIdleCallback' in window) {
+        const id = window.requestIdleCallback(sendVisit, { timeout: 3000 });
+        return () => window.cancelIdleCallback(id);
+      }
+      const timer = setTimeout(sendVisit, 2000);
+      return () => clearTimeout(timer);
     }
   }, []);
   return (

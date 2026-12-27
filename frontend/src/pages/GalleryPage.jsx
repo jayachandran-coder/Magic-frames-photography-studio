@@ -4,6 +4,7 @@ import GalleryGrid from '../components/GalleryGrid';
 import Modal from '../components/Modal';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { optimizeCloudinaryUrl } from '../utils/cloudinary';
 export default function GalleryPage() {
   const [selectedMedia, setSelectedMedia] = useState(null);
   const [worksData, setWorksData] = useState([]);
@@ -105,11 +106,14 @@ export default function GalleryPage() {
             hasPrev={hasPrev}
             hasNext={hasNext}
           >
-            <img
-              src={selectedMedia?.url}
-              alt={selectedMedia?.title}
-              className="w-full h-auto max-h-[90vh] object-contain"
-            />
+            {selectedMedia?.url && (
+              <img
+                src={optimizeCloudinaryUrl(selectedMedia.url, 1200)}
+                alt={selectedMedia.title || 'Gallery media'}
+                decoding="async"
+                className="w-full h-auto max-h-[90vh] object-contain"
+              />
+            )}
           </Modal>
 
         </div>
