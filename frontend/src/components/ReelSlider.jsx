@@ -63,8 +63,9 @@ export default function ReelSlider() {
         <AnimatePresence mode="wait">
           <motion.img
             key={activeOffer._id}
-            src={activeOffer.imageUrl || activeOffer.videoUrl}
+            src={optimizeCloudinaryUrl(activeOffer.imageUrl || activeOffer.videoUrl, 300)}
             alt="Background"
+            decoding="async"
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.3 }}
             exit={{ opacity: 0 }}
