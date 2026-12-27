@@ -34,7 +34,7 @@ export default function Navbar() {
         {/* Logo */}
         <a href="/" className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex items-center group z-10">
           <img 
-            src="logo.png" 
+            src="/logo.png" 
             alt="Magic Frames Logo" 
             className="h-14 md:h-16 lg:h-18 py-2 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_0_8px_rgba(255,140,0,0.8)]" 
           />
@@ -61,6 +61,8 @@ export default function Navbar() {
 
         {/* Mobile Menu Toggle */}
         <button
+          type="button"
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           className="md:hidden text-white hover:text-primary transition-colors ml-auto z-10"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >

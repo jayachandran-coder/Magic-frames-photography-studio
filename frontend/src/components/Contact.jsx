@@ -30,8 +30,9 @@ export default function Contact() {
             </div>
 
             <div className="space-y-2 text-left">
-              <label className="text-sm text-neutral-400 uppercase tracking-widest font-medium">Event Date</label>
+              <label htmlFor="event-date" className="text-sm text-neutral-400 uppercase tracking-widest font-medium">Event Date</label>
               <input 
+                id="event-date"
                 type="date" 
                 className="w-full bg-transparent border-b border-neutral-700 focus:border-primary text-white py-3 outline-none transition-colors"
               />
