@@ -16,6 +16,10 @@ export default function GalleryPage() {
     if (metaDesc) {
       metaDesc.setAttribute('content', 'Explore wedding photography, candid portraits, pre-wedding shoots, birthday events, and videography by Magic Frame Studio in Trichy, Tamil Nadu.');
     }
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute('href', 'https://www.magicframestudio.in/gallery');
+    }
     window.scrollTo(0, 0); // Scroll to top on mount
     const fetchMedia = async () => {
       try {
