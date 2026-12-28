@@ -11,6 +11,11 @@ export default function GalleryPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    document.title = 'Gallery | Magic Frame Studio - Photography & Videography in Trichy';
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', 'Explore wedding photography, candid portraits, pre-wedding shoots, birthday events, and videography by Magic Frame Studio in Trichy, Tamil Nadu.');
+    }
     window.scrollTo(0, 0); // Scroll to top on mount
     const fetchMedia = async () => {
       try {
@@ -72,7 +77,7 @@ export default function GalleryPage() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-neutral-500 text-[10px] md:text-xs uppercase tracking-[0.4em] mt-3"
             >
-              The Art of Visual Storytelling
+              Photography &amp; Videography in Trichy, Tamil Nadu
             </motion.p>
             <motion.div 
               initial={{ scaleX: 0 }}

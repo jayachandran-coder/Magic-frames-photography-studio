@@ -42,7 +42,7 @@ export default function About() {
               src={optimizeCloudinaryUrl(aboutImage, 800)}
               srcSet={getCloudinarySrcSet(aboutImage, [400, 800, 1200])}
               sizes="(max-width: 1024px) 100vw, 50vw"
-              alt="Photographer behind the scenes"
+              alt="Magic Frame Studio photographer behind the scenes in Trichy"
               className="w-full h-full object-cover filter brightness-75 group-hover:brightness-100 transition-all duration-700"
             />
           )}
@@ -80,7 +80,7 @@ export default function About() {
             className="space-y-6 text-neutral-400 text-lg lg:text-xl leading-relaxed max-w-xl"
           >
             <p>
-              Hello! I’m Guhan, a visual storyteller dedicated to capturing life’s most beautiful moments through the art of photography and cinematography. My fascination with cinematic frames didn’t start at a desk—it started as a childhood dream that grew into a lifelong obsession.
+              Hello! I’m Guhan, founder of Magic Frame Studio—a photography and videography studio in Trichy (Tiruchirappalli), Tamil Nadu. From candid wedding photography and pre-wedding photoshoots to birthday celebrations and family events, we focus on capturing genuine emotions with cinematic clarity.
             </p>
             <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -92,7 +92,7 @@ export default function About() {
             <span className="text-primary font-serif"> My Vision.</span>
           </motion.h2>
             <p>
-              I believe that every celebration has a rhythm and every couple has a story. My goal is to use my award-winning storytelling background to turn your precious moments into an everlasting visual legacy.
+              Every celebration has its own rhythm and every couple has a unique story. Whether you are planning a traditional wedding in Tiruchirappalli or an intimate couple photoshoot, our goal is to turn your precious moments into an everlasting visual legacy.
             </p>
           </motion.div>
 

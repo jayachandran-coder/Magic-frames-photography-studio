@@ -58,6 +58,7 @@ export default function ReelSlider() {
 
   return (
     <div className="relative w-full h-screen overflow-hidden bg-black flex items-center justify-center">
+      <h1 className="sr-only">Professional Photography &amp; Videography Studio in Trichy</h1>
       {/* Blurred Background Layer */}
       <div className="absolute inset-0 z-0">
         <AnimatePresence mode="wait">
@@ -130,14 +131,14 @@ export default function ReelSlider() {
                   {isActive && (
                     <div className="absolute inset-0 flex flex-col justify-center w-full px-8 md:px-16 lg:px-24 pt-20">
                       <div className="w-full md:w-2/3 lg:w-1/2 flex flex-col items-start text-left">
-                        <motion.h1
+                        <motion.h2
                           initial={{ opacity: 0, x: -30 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
                           className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 tracking-tight leading-[1.1] drop-shadow-xl"
                         >
                           {offer.title}
-                        </motion.h1>
+                        </motion.h2>
 
                         <motion.p
                           initial={{ opacity: 0, x: -20 }}
