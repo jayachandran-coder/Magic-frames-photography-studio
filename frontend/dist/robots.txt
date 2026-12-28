@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /saas-demo
+
+Sitemap: https://www.magicframestudio.in/sitemap.xml
